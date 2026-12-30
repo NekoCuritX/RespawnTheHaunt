@@ -9948,42 +9948,15 @@ L26_1 = function() {
                   } else {
                     L0_2 = G.currentScene;
                     if (truth(L0_2 === 18)) {
-                      L0_2 = G.configTable;
-                      L0_2 = L0_2.moonGhost;
-                      if (truth(L0_2 !== "DONE")) {
-                        L0_2 = L25_1;
-                        L1_2 = 25;
-                        L0_2(L1_2);
-                      } else {
-                        L0_2 = G.configTable;
-                        L0_2 = L0_2.S18box;
-                        if (truth(L0_2 === "DONE")) {
-                          L0_2 = G.configTable;
-                          L0_2 = L0_2.S20box;
-                          if (truth(!(L0_2 < 100))) {
-                            L0_2 = G.tonumber;
-                            L1_2 = G.configTable;
-                            L1_2 = L1_2.S7box;
-                            L0_2 = L0_2(L1_2);
-                          }
-                          if (truth(L0_2 <= 1)) {
-                            L0_2 = L25_1;
-                            L1_2 = 28;
-                            L0_2(L1_2);
-                          }
-                        } else {
-                          L0_2 = G.configTable;
-                          L0_2 = L0_2.S18box;
-                          if (truth(L0_2 === "0")) {
-                            L0_2 = L25_1;
-                            L1_2 = 26;
-                            L0_2(L1_2);
-                          } else {
-                            L0_2 = L25_1;
-                            L1_2 = 27;
-                            L0_2(L1_2);
-                          }
-                        }
+                      const {moonGhost, S18box, S20box, S7box} = G.configTable;
+                      if (moonGhost !== "DONE") {
+                        L25_1(25);
+                      } else if (S18box !== "DONE") {
+                        // The floorboard still covers the box in states 0 and 1.
+                        L25_1(Number(S18box) < 2 ? 26 : 27);
+                      } else if (Number(S20box) < 2 || Number(S7box) < 1) {
+                        // Keep the hint until both medallions have been placed.
+                        L25_1(28);
                       }
                     }
                   }
@@ -28898,7 +28871,7 @@ L5_1 = function() {
     L5_3 = 700;
     L6_3 = "walkHall1";
     L7_3 = "r";
-    L8_3 = "slideUp";
+    L8_3 = "slideDown";
     L0_3(L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3);
   };
   L6_2 = undefined;
