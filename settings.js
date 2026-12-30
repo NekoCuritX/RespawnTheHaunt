@@ -62,6 +62,8 @@ const gameSettings = (() => {
     locale.textContent=ui.language;
     root.querySelector('#reload').textContent=ui.reload;
     root.querySelector('#reset').textContent=ui.reset;
+    fullscreen.textContent=ui.fullscreen;
+    syncFullscreen();
     root.querySelector('#hide-ball').textContent=ui.hide;
     for(const button of languages.children) button.setAttribute('aria-pressed',button.dataset.locale===language);
     status.textContent='';
@@ -78,6 +80,27 @@ const gameSettings = (() => {
     try { localStorage.removeItem('theHaunt.1.04.config'); }
     catch { status.textContent=ui.resetError; return; }
     location.reload();
+  };
+  const fullscreen=root.querySelector('#fullscreen');
+  const isFullscreen=()=>!!(document.fullscreenElement || document.webkitFullscreenElement);
+  function syncFullscreen() {
+    fullscreen.setAttribute('aria-pressed',isFullscreen());
+  }
+  document.addEventListener('fullscreenchange',syncFullscreen);
+  document.addEventListener('webkitfullscreenchange',syncFullscreen);
+  fullscreen.onclick=async ()=>{
+    status.textContent='';
+    const page=document.documentElement;
+    try {
+      if(document.fullscreenElement) await document.exitFullscreen();
+      else if(document.webkitFullscreenElement) await document.webkitExitFullscreen();
+      else if(page.requestFullscreen) await page.requestFullscreen({navigationUI:'hide'});
+      else await page.webkitRequestFullscreen();
+      close();
+    } catch {
+      status.textContent=dictionaries[language].settings.fullscreenError;
+      status.scrollIntoView({block:'nearest'});
+    }
   };
   root.querySelector('#hide-ball').onclick=()=>{ close(); root.hidden=true; };
   hints.onclick=()=>{ unlimitedHints=!unlimitedHints; render(true); };
