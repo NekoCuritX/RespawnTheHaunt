@@ -301,19 +301,8 @@ L5_1 = function() {
   L1_2 = L1_2(L2_2, L3_2, L4_2, L5_2);
   L1_2.blendMode = "add";
   L1_2.x = -200;
-  L2_2 = G.configTable;
-  L2_2 = L2_2.ACTIVESCENE;
-  if (truth(L2_2 === 1)) {
-    L2_2 = G.configTable;
-    L2_2 = L2_2.gameover;
-    if (truth(L2_2 !== 1)) {
-      L0_2.isVisible = true;
-      L1_2.isVisible = false;
-  }
-  } else {
-    L0_2.isVisible = false;
-    L1_2.isVisible = true;
-  }
+  L0_2.isVisible = G.configTable.ACTIVESCENE === 1 && G.configTable.gameover !== 1;
+  L1_2.isVisible = !L0_2.isVisible;
   L2_2 = G.display;
   L2_2 = L2_2.newImageRect;
   L3_2 = L2_1;
@@ -346,41 +335,10 @@ L5_1 = function() {
   L3_2.blendMode = "add";
   L3_2.x = 200;
   }
-  L4_2 = G.configTable;
-  L4_2 = L4_2.ACTIVESCENE;
-  if (truth(L4_2 === 1)) {
-    L4_2 = G.configTable;
-    L4_2 = L4_2.gameover;
-    if (truth(L4_2 !== 1)) {
-      L4_2 = G.transition;
-      L4_2 = L4_2.from;
-      L5_2 = L0_2;
-      L6_2 = {};
-      L6_2.y = 300;
-      L6_2.x = 500;
-      L6_2.xScale = 2.5;
-      L6_2.yScale = 2.5;
-      L6_2.time = 2500;
-      L7_2 = G.easing;
-      L7_2 = L7_2.outExpo;
-      L6_2.transition = L7_2;
-      L4_2(L5_2, L6_2);
-  }
-  } else {
-    L4_2 = G.transition;
-    L4_2 = L4_2.from;
-    L5_2 = L1_2;
-    L6_2 = {};
-    L6_2.y = 300;
-    L6_2.x = 500;
-    L6_2.xScale = 2.5;
-    L6_2.yScale = 2.5;
-    L6_2.time = 2500;
-    L7_2 = G.easing;
-    L7_2 = L7_2.outExpo;
-    L6_2.transition = L7_2;
-    L4_2(L5_2, L6_2);
-  }
+  G.transition.from(L0_2.isVisible ? L0_2 : L1_2, {
+    y: 300, x: 500, xScale: 2.5, yScale: 2.5,
+    time: 2500, transition: G.easing.outExpo
+  });
   L4_2 = G.transition;
   L4_2 = L4_2.from;
   L5_2 = L2_2;
@@ -2098,6 +2056,7 @@ L4_1 = function(A0_2, A1_2, A2_2, A3_2) {
   L7_2 = L1_1;
   L6_2 = L6_2[L7_2];
   L4_2(L5_2, L6_2);
+  return L6_2;
 };
 G.addTorchVFX = L4_1;
 L4_1 = function(A0_2, A1_2, A2_2, A3_2) {
@@ -29652,34 +29611,10 @@ L15_1 = function() {
         L3_5 = 4800;
         L4_5 = L1_5;
         L2_5(L3_5, L4_5);
-        L2_5 = G.timer;
-        L2_5 = L2_5.performWithDelay;
-        L3_5 = 1500;
-        L4_5 = G.playSound;
-        L5_5 = "doorSlide1";
-        [L4_5, L5_5, L6_5] = results(L4_5(L5_5));
-        L2_5(L3_5, L4_5, L5_5, L6_5);
-        L2_5 = G.timer;
-        L2_5 = L2_5.performWithDelay;
-        L3_5 = 2000;
-        L4_5 = G.playSound;
-        L5_5 = "doorSlide1";
-        [L4_5, L5_5, L6_5] = results(L4_5(L5_5));
-        L2_5(L3_5, L4_5, L5_5, L6_5);
-        L2_5 = G.timer;
-        L2_5 = L2_5.performWithDelay;
-        L3_5 = 2500;
-        L4_5 = G.playSound;
-        L5_5 = "devSnd4";
-        [L4_5, L5_5, L6_5] = results(L4_5(L5_5));
-        L2_5(L3_5, L4_5, L5_5, L6_5);
-        L2_5 = G.timer;
-        L2_5 = L2_5.performWithDelay;
-        L3_5 = 3500;
-        L4_5 = G.playSound;
-        L5_5 = "hiss";
-        [L4_5, L5_5, L6_5] = results(L4_5(L5_5));
-        L2_5(L3_5, L4_5, L5_5, L6_5);
+        G.timer.performWithDelay(1500, () => G.playSound("doorSlide1"));
+        G.timer.performWithDelay(2000, () => G.playSound("doorSlide1"));
+        G.timer.performWithDelay(2500, () => G.playSound("devSnd4"));
+        G.timer.performWithDelay(3500, () => G.playSound("hiss"));
       };
       L1_4 = function() {
         let L0_5, L1_5, L2_5;
@@ -29823,27 +29758,9 @@ L15_1 = function() {
     L2_3 = 1200;
     L3_3 = L0_3;
     L1_3(L2_3, L3_3);
-    L1_3 = G.timer;
-    L1_3 = L1_3.performWithDelay;
-    L2_3 = 1000;
-    L3_3 = G.playSound;
-    L4_3 = "hiss";
-    [L3_3, L4_3] = results(L3_3(L4_3));
-    L1_3(L2_3, L3_3, L4_3);
-    L1_3 = G.timer;
-    L1_3 = L1_3.performWithDelay;
-    L2_3 = 1900;
-    L3_3 = G.playSound;
-    L4_3 = "devSnd5";
-    [L3_3, L4_3] = results(L3_3(L4_3));
-    L1_3(L2_3, L3_3, L4_3);
-    L1_3 = G.timer;
-    L1_3 = L1_3.performWithDelay;
-    L2_3 = 2300;
-    L3_3 = G.playSound;
-    L4_3 = "wolf2";
-    [L3_3, L4_3] = results(L3_3(L4_3));
-    L1_3(L2_3, L3_3, L4_3);
+    G.timer.performWithDelay(1000, () => G.playSound("hiss"));
+    G.timer.performWithDelay(1900, () => G.playSound("devSnd5"));
+    G.timer.performWithDelay(2300, () => G.playSound("wolf2"));
     L1_3 = function() {
       let L0_4, L1_4, L2_4, L3_4, L4_4, L5_4, L6_4;
       L0_4 = G.transition;
@@ -29974,34 +29891,10 @@ L15_1 = function() {
         L0_5 = G.playSound;
         L1_5 = "hiss";
         L0_5(L1_5);
-        L0_5 = G.timer;
-        L0_5 = L0_5.performWithDelay;
-        L1_5 = 1500;
-        L2_5 = G.playSound;
-        L3_5 = "devSnd3";
-        [L2_5, L3_5] = results(L2_5(L3_5));
-        L0_5(L1_5, L2_5, L3_5);
-        L0_5 = G.timer;
-        L0_5 = L0_5.performWithDelay;
-        L1_5 = 2000;
-        L2_5 = G.playSound;
-        L3_5 = "doorSlide1";
-        [L2_5, L3_5] = results(L2_5(L3_5));
-        L0_5(L1_5, L2_5, L3_5);
-        L0_5 = G.timer;
-        L0_5 = L0_5.performWithDelay;
-        L1_5 = 2500;
-        L2_5 = G.playSound;
-        L3_5 = "squeal";
-        [L2_5, L3_5] = results(L2_5(L3_5));
-        L0_5(L1_5, L2_5, L3_5);
-        L0_5 = G.timer;
-        L0_5 = L0_5.performWithDelay;
-        L1_5 = 3200;
-        L2_5 = G.playSound;
-        L3_5 = "growl";
-        [L2_5, L3_5] = results(L2_5(L3_5));
-        L0_5(L1_5, L2_5, L3_5);
+        G.timer.performWithDelay(1500, () => G.playSound("devSnd3"));
+        G.timer.performWithDelay(2000, () => G.playSound("doorSlide1"));
+        G.timer.performWithDelay(2500, () => G.playSound("squeal"));
+        G.timer.performWithDelay(3200, () => G.playSound("growl"));
         L0_5 = G.transition;
         L0_5 = L0_5.to;
         L1_5 = L5_1;
@@ -30021,20 +29914,8 @@ L15_1 = function() {
       L3_4 = G.playSound;
       L4_4 = "doorBang1";
       L3_4(L4_4);
-      L3_4 = G.timer;
-      L3_4 = L3_4.performWithDelay;
-      L4_4 = 1500;
-      L5_4 = G.playSound;
-      L6_4 = "metalClose1";
-      [L5_4, L6_4] = results(L5_4(L6_4));
-      L3_4(L4_4, L5_4, L6_4);
-      L3_4 = G.timer;
-      L3_4 = L3_4.performWithDelay;
-      L4_4 = 1800;
-      L5_4 = G.playSound;
-      L6_4 = "doorSlide2";
-      [L5_4, L6_4] = results(L5_4(L6_4));
-      L3_4(L4_4, L5_4, L6_4);
+      G.timer.performWithDelay(1500, () => G.playSound("metalClose1"));
+      G.timer.performWithDelay(1800, () => G.playSound("doorSlide2"));
       L3_4 = G.timer;
       L3_4 = L3_4.performWithDelay;
       L4_4 = 2000;
@@ -30590,12 +30471,8 @@ L18_1 = function() {
   L3_2();
   L3_2 = function() {
     let L0_3, L1_3, L2_3, L3_3, L4_3, L5_3, L6_3;
-    L0_3 = G.addTorchVFX;
-    L1_3 = 180;
-    L2_3 = 50;
-    L3_3 = 0.3;
-    L4_3 = 7;
-    L0_3(L1_3, L2_3, L3_3, L4_3);
+    const torch = G.addTorchVFX(180, 50, 0.03, 7);
+    torch.alpha = 0.016; // Avoid a bright first frame before flicker starts.
     L0_3 = G.display;
     L0_3 = L0_3.newRect;
     L1_3 = G.SCENEART;
