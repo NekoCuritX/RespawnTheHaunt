@@ -2,6 +2,7 @@
   "settings": {
     "title": "游戏设置 · 拖动可移动",
     "easy": "更简单的拼图",
+    "itemHighlight": "物品高亮",
     "unlimitedHints": "无限提示",
     "language": "语言",
     "reload": "重新加载",

@@ -2,6 +2,7 @@
   "settings": {
     "title": "Settings · Drag to move",
     "easy": "Easier puzzles",
+    "itemHighlight": "Highlight items",
     "unlimitedHints": "Unlimited hints",
     "language": "Language",
     "reload": "Reload",
