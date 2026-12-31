@@ -68293,6 +68293,7 @@ L7_1 = function() {
     };
     L11_3 = L3_2;
     if (truth(L11_3 !== "DONE")) {
+      // The animation callbacks above share the painting layers L3_3 and L4_3.
       let L11_3, L12_3, L13_3, L14_3, L15_3;
       L11_3 = G.tonumber;
       L12_3 = L3_2;

@@ -36,6 +36,15 @@ body > p a { color:#9cf }
 #settings output { font:14px system-ui,sans-serif }
 #stage div.translated-letter { background:radial-gradient(#fffbed,#e8dbbc 75%,#b29a6b) !important; color:#493a21; padding:43px 52px; white-space:pre-wrap; font:30px/1.35 KaiTi,serif; border-radius:12px; box-shadow:inset 0 0 24px #79542180 }
 #stage { width:1024px; height:768px; position:relative; overflow:hidden; isolation:isolate; touch-action:none; user-select:none }
+/* Pieces and coins handle taps directly; moths use a separate hit area. */
+#stage.highlight-items div[data-src*="/PZ/PZ"][style*="pointer-events: auto"],
+#stage.highlight-items div[data-src*="/game/S"]:is([data-src$="coin.png"], [data-src$="coin.jpg"])[style*="pointer-events: auto"],
+#stage.highlight-items div[data-src*="/game/S"][data-src$="moth.png"] {
+  filter:drop-shadow(2px 0 currentColor) drop-shadow(-2px 0 currentColor) drop-shadow(0 2px currentColor) drop-shadow(0 -2px currentColor) drop-shadow(0 0 4px currentColor);
+}
+#stage.highlight-items div[data-src*="/PZ/PZ"] { color:red }
+#stage.highlight-items div[data-src*="/game/S"][data-src$="moth.png"] { color:white }
+#stage.highlight-items div[data-src*="/game/S"]:is([data-src$="coin.png"], [data-src$="coin.jpg"]) { color:gold }
 #stage [data-kind=group][style*="pointer-events: auto"] div { pointer-events:auto }
 #stage div { position:absolute; left:0; top:0; pointer-events:none; background-size:100% 100%; white-space:pre; box-sizing:border-box }
 

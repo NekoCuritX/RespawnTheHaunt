@@ -10,6 +10,8 @@ const gameSettings = (() => {
   const key='theHaunt.preferences';
   let saved;
   try { saved=JSON.parse(localStorage.getItem(key)); } catch {}
+  const highlight=root.querySelector('#item-highlight');
+  let itemHighlight=saved?.itemHighlight===true;
   const hints=root.querySelector('#unlimited-hints');
   let unlimitedHints=saved?.unlimitedHints===true;
   let easyPuzzle=saved?.easyPuzzle===true;
@@ -59,6 +61,9 @@ const gameSettings = (() => {
     hints.setAttribute('aria-pressed',unlimitedHints);
     easy.textContent=ui.easy;
     easy.setAttribute('aria-pressed',easyPuzzle);
+    highlight.textContent=ui.itemHighlight;
+    highlight.setAttribute('aria-pressed',itemHighlight);
+    document.querySelector('#stage').classList.toggle('highlight-items',itemHighlight);
     locale.textContent=ui.language;
     root.querySelector('#reload').textContent=ui.reload;
     root.querySelector('#reset').textContent=ui.reset;
@@ -68,7 +73,7 @@ const gameSettings = (() => {
     for(const button of languages.children) button.setAttribute('aria-pressed',button.dataset.locale===language);
     status.textContent='';
     if(save) {
-      try { localStorage.setItem(key,JSON.stringify({easyPuzzle,unlimitedHints,locale:language})); }
+      try { localStorage.setItem(key,JSON.stringify({easyPuzzle,itemHighlight,unlimitedHints,locale:language})); }
       catch { status.textContent=ui.saveError; }
     }
     layout();
@@ -105,6 +110,7 @@ const gameSettings = (() => {
   root.querySelector('#hide-ball').onclick=()=>{ close(); root.hidden=true; };
   hints.onclick=()=>{ unlimitedHints=!unlimitedHints; render(true); };
   easy.onclick=()=>{ easyPuzzle=!easyPuzzle; render(true); };
+  highlight.onclick=()=>{ itemHighlight=!itemHighlight; render(true); };
   locale.onclick=()=>toggle(locale,languages,languages.hidden);
   for(const button of languages.children) button.onclick=()=>{
     language=button.dataset.locale;
@@ -157,7 +163,7 @@ const gameSettings = (() => {
     root.hidden=false;
     ball.title='Language files unavailable / 语言文件加载失败';
     status.textContent=ball.title;
-    easy.hidden=locale.hidden=true;
+    easy.hidden=highlight.hidden=locale.hidden=true;
   });
   return {
     get easyPuzzle(){return easyPuzzle;},
